@@ -74,6 +74,7 @@ Los vehículos de pueblos y grupos salen solo con conductor y artilleros: nadie 
 | VIOC: Bases avanzadas: exigir esa misma fabrica viva en la base principal | Si | Para comprar blindados en una base avanzada hace falta la fábrica pesada en tu base. Lo mismo con el cuartel, la fábrica ligera y la de aviones. |
 | VIOC: Bases avanzadas: recargo sobre el precio normal | 0 % | Para hacer más caro comprar en el frente (10, 25 o 50 %). |
 | VIOC: Bases avanzadas: reaparecer en las mas cercanas sin enemigos | Si | El menú de reaparición suma las 6 bases avanzadas más cercanas. |
+| VIOC: Tu espera al reaparecer (solo jugadores; la IA usa RESPAWN: Delay) | 7 s | Segundos que esperas en el menú de reaparición (antes 20), más unos 3 s del motor antes de que salga. Al acabar la cuenta sales en el lugar elegido. "Igual que RESPAWN: Delay" = como el original. La IA de los dos bandos sigue con RESPAWN: Delay (20 s). |
 | VIOC: Aerodromos capturados | Si | Tus aviones y helicópteros, y los de la IA aliada, cargan combustible, se reparan y se rearman gratis si se paran en un aeródromo tuyo sin enemigos a 300 m. La IA vuelve sola cuando le falta combustible o munición. |
 | VIOC: Aerodromos: antiaereas, antitanque y ametralladora extra | Si | Hasta 2 antiaéreos, 1 antitanque y 1 ametralladora por aeródromo, del bando dueño. |
 | VIOC: Aerodromos enemigos: aviones y helicopteros estacionados | Si, y un helicóptero despega si atacas | Aviones vacíos y cerrados en los aeródromos de los bandos sin jugadores (máximo 10 en el mapa). Al capturar el aeródromo desaparecen. |

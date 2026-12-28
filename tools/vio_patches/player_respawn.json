@@ -1,0 +1,28 @@
+{
+ "name": "player_respawn",
+ "description": "Espera propia del jugador en el menu de reaparicion (la IA sigue con RESPAWN: Delay).",
+ "purpose_es": "Al morir, el menu de reaparicion te hace esperar 7 s en vez de 20. Se cambia en el lobby: \"VIOC: Tu espera al reaparecer\". La IA de los dos bandos no cambia.",
+ "source": "work/v6_build/player_respawn/",
+ "risks": "Menos tiempo para elegir el lugar: al acabar la cuenta reapareces en el que este elegido. A los 7 s se suman los 3 s del motor (respawnDelay) antes del menu.",
+ "test_in_game_es": "Morir y mirar que la cuenta del menu empiece en 7.",
+ "steps": [
+  {
+   "file": "RSC/Parameters.hpp",
+   "action": "insert_before",
+   "anchor": "\tclass CTI_RESPAWN_PENALTY {",
+   "text": "\tclass VIOC_PLAYER_RESPAWN {\n\t\ttitle = \"VIOC: Tu espera al reaparecer (solo jugadores; la IA usa RESPAWN: Delay)\";\n\t\tvalues[] = {0,5,7,10,15};\n\t\ttexts[] = {\"Igual que RESPAWN: Delay\",\"5 s\",\"7 s\",\"10 s\",\"15 s\"};\n\t\tdefault = 7;\n\t};\n"
+  },
+  {
+   "file": "Client/Functions/Client_OnPlayerKilled.sqf",
+   "action": "insert_after",
+   "anchor": "CTI_DeathTimer = time + (missionNamespace getVariable \"CTI_RESPAWN_TIMER\");",
+   "text": "\nprivate _vioc_pr = missionNamespace getVariable [\"VIOC_PLAYER_RESPAWN\", 7]; //--- VIOC player_respawn: espera propia del jugador (0 = la de la mision)\nif (_vioc_pr > 0) then {CTI_DeathTimer = time + _vioc_pr};"
+  },
+  {
+   "file": "Client/Functions/Client_OnPlayerKilled.sqf",
+   "action": "replace",
+   "anchor": "CTI_DeathCamera camCommit (missionNamespace getVariable \"CTI_RESPAWN_TIMER\")+2;",
+   "text": "CTI_DeathCamera camCommit (((CTI_DeathTimer - time) max 1) + 2); //--- VIOC player_respawn: la camara sube en lo que dura la espera"
+  }
+ ]
+}

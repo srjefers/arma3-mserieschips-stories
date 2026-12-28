@@ -1,0 +1,22 @@
+{
+ "name": "save_dead_teams",
+ "description": "Guardado y carga de fondos por equipo: salta los equipos cuyo grupo ya no existe (daba \"Undefined variable _groupname\" en cada guardado).",
+ "purpose_es": "Quita un error de script de la mision original al guardar y cargar la partida cuando un equipo de la IA ya no existe. No cambia nada de la partida.",
+ "source": "work/v6_build/save_dead_teams/",
+ "risks": "Ninguno conocido: con un grupo nulo no habia nada que guardar.",
+ "test_in_game_es": "Jugar 10 min o mas (un guardado automatico) y revisar que el .rpt no tenga \"_groupname\".",
+ "steps": [
+  {
+   "file": "Server/Functions/Server_SaveToProfile.sqf",
+   "action": "insert_before",
+   "anchor": "_groupnamefull = format [\"%1\", _x];",
+   "text": "if (isNull _x) then {continue}; //--- VIOC save_dead_teams: equipo ya borrado (grupo nulo): no hay fondos que guardar ni que cargar\n\t\t\t\t\t"
+  },
+  {
+   "file": "Server/Functions/Server_LoadFromProfile.sqf",
+   "action": "insert_before",
+   "anchor": "_groupnamefull = format [\"%1\", _x];",
+   "text": "if (isNull _x) then {continue}; //--- VIOC save_dead_teams: equipo ya borrado (grupo nulo): no hay fondos que guardar ni que cargar\n\t\t\t\t\t\t"
+  }
+ ]
+}
