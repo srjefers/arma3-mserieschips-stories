@@ -1,0 +1,28 @@
+{
+ "name": "sin_microfono",
+ "description": "Apaga la voz (VoN) de los canales 1-5 antes de empezar, para que el motor no abra el microfono en la partida alojada. El texto de los canales no cambia.",
+ "purpose_es": "2026-12-30: tres cierres del juego en el hilo de captura de voz bajo CrossOver (work/crash_1230/INFORME.md). Va el ultimo.",
+ "source": "Claude, 2026-12-30",
+ "reviewed": "sin revision independiente (solo cliente: voz de los canales; no toca dinero, el final ni la IA). Revisado por el orquestador con seis preguntas a su autor, que llevaron a la version 2. Sin probar en el juego al instalarlo",
+ "risks": "No hay voz en los canales 1-5 (si algun dia se juega con amigos, quitar el parche). Al alojar, el canal Global sigue con voz: si se cambia a Global a mano, la tecla de hablar abre el microfono mientras se pulsa.",
+ "test_in_game_es": "Esperar 20 s en el mapa previo antes de continuar. En el .rpt: linea '[VIOC] sin_microfono' de preInit y otra de init (canal actual entre 1 y 5). 'Selected Audio Input' puede no salir, o salir al abrir el mapa previo; si sale justo antes de la linea de init, no es concluyente. La prueba final es jugar mas de 40 minutos.",
+ "steps": [
+  {
+   "file": "VIOC_sin_microfono.sqf",
+   "action": "new_file",
+   "text": "/*\n\tVIOC_sin_microfono.sqf - parche sin_microfono de VIOC (2026-12-30, v2). No es del autor de la mision.\n\tAl empezar una partida alojada, Arma abre el microfono solo (canal de voz de bando o de grupo) y lo deja\n\tabierto. En CrossOver esa captura cierra el juego (Wine entrega un puntero fuera del bufer de audio).\n\tAqui se apaga la VOZ de los canales 1-5; el texto sigue igual. Se llama dos veces:\n\t- preInit (CfgFunctions): la voz ya esta apagada cuando el motor va a encender la captura y no la enciende.\n\t- principio de init.sqf: orden de parar pase lo que pase, y se queda en un canal sin voz, para que la tecla\n\t  de hablar no abra nada. (En Global el anfitrion siempre tiene voz.)\n\tPuede salir \"Selected Audio Input\" en el .rpt: el motor crea la captura PARADA al abrir el mapa previo.\n*/\nparams [[\"_momento\", \"init\", [\"\"]]];\nif (!hasInterface) exitWith {};\n\nif (_momento == \"preInit\") then {\n\tsetCurrentChannel 0;\n\t{_x enableChannel [true, false]} forEach [1, 2, 3, 4, 5];\n} else {\n\t//--- Encender y apagar: el motor solo para la captura cuando la voz del canal ACTUAL cambia a apagada.\n\tisNil {\n\t\t{\n\t\t\t_x enableChannel [true, true];\n\t\t\t_x enableChannel [true, false];\n\t\t} forEach [1, 2, 3, 4, 5];\n\t\tif !(currentChannel in [1, 2, 3, 4, 5]) then {setCurrentChannel 3};\n\t};\n};\n\ndiag_log format [\"[VIOC] sin_microfono: voz apagada en los canales 1-5 (%1, canal actual %2)\", _momento, currentChannel];\n"
+  },
+  {
+   "file": "description.ext",
+   "action": "insert_after",
+   "anchor": "enableDebugConsole = 1;",
+   "text": "\n\n//--- VIOC sin_microfono: apaga la voz antes de que el motor abra el microfono (cierre del juego en CrossOver).\nclass CfgFunctions {\n\tclass VIOC_MIC {\n\t\ttag = \"VIOC_MIC\";\n\t\tclass Arranque {\n\t\t\tclass sinMicrofono {file = \"VIOC_sin_microfono.sqf\"; preInit = 1;};\n\t\t};\n\t};\n};\n"
+  },
+  {
+   "file": "init.sqf",
+   "action": "insert_before",
+   "anchor": "//--- Initial View Distance and Object View Distance for both clients and server",
+   "text": "//--- VIOC sin_microfono: orden de parar el microfono y dejar un canal sin voz.\n[\"init\"] call compile preprocessFileLineNumbers \"VIOC_sin_microfono.sqf\";\n\n"
+  }
+ ]
+}

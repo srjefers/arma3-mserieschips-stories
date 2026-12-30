@@ -1,0 +1,160 @@
+{
+ "name": "invasion_params",
+ "description": "Modo Invasion: parametros nuevos de la sala (VIOC_INV_*) y valores por defecto de los sistemas de la mision B que el modo apaga o cambia.",
+ "purpose_es": "Anade el apartado Invasion a los parametros de la sala y apaga los sistemas que no encajan con el modo.",
+ "source": "work/invasion/build/mkpatch.py",
+ "risks": "Solo cambia valores por defecto y agrega clases. Una sala con parametros guardados de otra mision no los hereda.",
+ "test_in_game_es": "En la sala, Parametros: aparece el apartado Invasion con 16 parametros.",
+ "steps": [
+  {
+   "file": "RSC/Parameters.hpp",
+   "action": "insert_before",
+   "anchor": "\tclass SEPERATOR_TOWNS {",
+   "text": "\tclass SEPERATOR_VIOC_INV {title=\"============ Invasion ============\"; values[]={0,1}; texts[]={\"\",\"\"}; default=0;};\n\tclass VIOC_INV {\n\t\ttitle = \"INVASION: modo\";\n\t\tvalues[] = {0,1};\n\t\ttexts[] = {\"Apagado (Warfare normal)\",\"Encendido\"};\n\t\tdefault = 1;\n\t};\n\tclass VIOC_INV_CADENA {\n\t\ttitle = \"INVASION: cadena de bases\";\n\t\tvalues[] = {0,1,2};\n\t\ttexts[] = {\"Campana 1, acaba en la capital (6 lineas, 9 bases)\",\"Corta, frentes del oeste (4 lineas, 6 bases)\",\"Campana 2, del sur al centro (6 lineas, 9 bases)\"};\n\t\tdefault = 0;\n\t};\n\tclass VIOC_INV_INICIO {\n\t\ttitle = \"INVASION: linea inicial (las anteriores ya son tuyas)\";\n\t\tvalues[] = {1,2,3,4,5,6};\n\t\ttexts[] = {\"Linea 1 (campania entera)\",\"Linea 2\",\"Linea 3\",\"Linea 4\",\"Linea 5\",\"Linea 6\"};\n\t\tdefault = 1;\n\t};\n\tclass VIOC_INV_OPCIONALES {\n\t\ttitle = \"INVASION: bases opcionales (muelle, fabrica, Lobaka...)\";\n\t\tvalues[] = {0,1};\n\t\ttexts[] = {\"No (partida mas corta)\",\"Si\"};\n\t\tdefault = 1;\n\t};\n\tclass VIOC_INV_DIRECTOR {\n\t\ttitle = \"INVASION: director de la IA\";\n\t\tvalues[] = {0,1};\n\t\ttexts[] = {\"No (escuadras de BECTI y guarnicion provisional)\",\"Si\"};\n\t\tdefault = 1;\n\t};\n\tclass VIOC_INV_ZONA {\n\t\ttitle = \"INVASION: radio de la zona activa\";\n\t\tvalues[] = {800,1000,1200,1500};\n\t\ttexts[] = {\"800 m\",\"1000 m\",\"1200 m\",\"1500 m\"};\n\t\tdefault = 1200;\n\t};\n\tclass VIOC_INV_CAP_DEF {\n\t\ttitle = \"INVASION: soldados a pie del defensor, tope\";\n\t\tvalues[] = {20,30,40,50};\n\t\ttexts[] = {\"20\",\"30\",\"40\",\"50\"};\n\t\tdefault = 40;\n\t};\n\tclass VIOC_INV_CAP_INV {\n\t\ttitle = \"INVASION: soldados a pie del invasor, tope\";\n\t\tvalues[] = {30,45,60,75};\n\t\ttexts[] = {\"30\",\"45\",\"60\",\"75\"};\n\t\tdefault = 60;\n\t};\n\tclass VIOC_INV_PTS_INV {\n\t\ttitle = \"INVASION: puntos del invasor al empezar\";\n\t\tvalues[] = {300,500,750,1000};\n\t\ttexts[] = {\"300\",\"500\",\"750\",\"1000\"};\n\t\tdefault = 500;\n\t};\n\tclass VIOC_INV_PTS_LINE {\n\t\ttitle = \"INVASION: puntos del defensor por linea\";\n\t\tvalues[] = {150,200,300,400};\n\t\ttexts[] = {\"150\",\"200\",\"300\",\"400\"};\n\t\tdefault = 300;\n\t};\n\tclass VIOC_INV_GUER {\n\t\ttitle = \"INVASION: guerrilla\";\n\t\tvalues[] = {0,1,2,3};\n\t\ttexts[] = {\"No\",\"Poca\",\"Normal\",\"Mucha\"};\n\t\tdefault = 2;\n\t};\n\tclass VIOC_INV_MEZCLA {\n\t\ttitle = \"INVASION: quien defiende los puntos\";\n\t\tvalues[] = {0,1,2};\n\t\ttexts[] = {\"Solo la insurgencia\",\"Insurgencia, guerrilla y mercenarios de ION\",\"Sobre todo guerrilla y mercenarios\"};\n\t\tdefault = 1;\n\t};\n\tclass VIOC_INV_INCOME {\n\t\ttitle = \"INVASION: dinero por minuto\";\n\t\tvalues[] = {0,200,400,800};\n\t\ttexts[] = {\"0\",\"200\",\"400\",\"800\"};\n\t\tdefault = 400;\n\t};\n\tclass VIOC_INV_SUPPLY {\n\t\ttitle = \"INVASION: suministro por minuto\";\n\t\tvalues[] = {0,100,200,400};\n\t\ttexts[] = {\"0\",\"100\",\"200\",\"400\"};\n\t\tdefault = 200;\n\t};\n\tclass VIOC_INV_FPS_MIN {\n\t\ttitle = \"INVASION: no mandar mas escuadras por debajo de\";\n\t\tvalues[] = {0,15,20,25,30};\n\t\ttexts[] = {\"Sin freno\",\"15 fps\",\"20 fps\",\"25 fps\",\"30 fps\"};\n\t\tdefault = 20;\n\t};\n\tclass VIOC_INV_DEBUG {\n\t\ttitle = \"INVASION: marcas de prueba en el mapa\";\n\t\tvalues[] = {0,1};\n\t\ttexts[] = {\"No\",\"Si\"};\n\t\tdefault = 0;\n\t};\n\n"
+  },
+  {
+   "file": "RSC/Parameters.hpp",
+   "action": "replace",
+   "anchor": "class VIOC_MB_START {\n\t\ttitle = \"VIOC mision B: inicio fijo (el gobierno con la capital, su puerto, pueblos vecinos y los aerodromos; la insurgencia en el centro; bases fijas)\";\n\t\tvalues[] = {0,1};\n\t\ttexts[] = {\"No (como el original)\",\"Si\"};\n\t\tdefault = 1;",
+   "text": "class VIOC_MB_START {\n\t\ttitle = \"VIOC mision B: inicio fijo (el gobierno con la capital, su puerto, pueblos vecinos y los aerodromos; la insurgencia en el centro; bases fijas)\";\n\t\tvalues[] = {0,1};\n\t\ttexts[] = {\"No (como el original)\",\"Si\"};\n\t\tdefault = 0;"
+  },
+  {
+   "file": "RSC/Parameters.hpp",
+   "action": "replace",
+   "anchor": "class VIOC_MB_OPENING {\n\t\ttitle = \"VIOC mision B: ofensiva insurgente al empezar (asalto en pinza a la capital; solo en partida nueva)\";\n\t\tvalues[] = {0,1};\n\t\ttexts[] = {\"No\",\"Si\"};\n\t\tdefault = 1;",
+   "text": "class VIOC_MB_OPENING {\n\t\ttitle = \"VIOC mision B: ofensiva insurgente al empezar (asalto en pinza a la capital; solo en partida nueva)\";\n\t\tvalues[] = {0,1};\n\t\ttexts[] = {\"No\",\"Si\"};\n\t\tdefault = 0;"
+  },
+  {
+   "file": "RSC/Parameters.hpp",
+   "action": "replace",
+   "anchor": "class VIOC_MB_VICTORY {\n\t\ttitle = \"VIOC mision B: derrota del gobierno si la insurgencia mantiene la capital y el aeropuerto; gana el gobierno si la insurgencia queda sin pueblos\";\n\t\tvalues[] = {0,1};\n\t\ttexts[] = {\"No (solo las victorias originales)\",\"Si\"};\n\t\tdefault = 1;",
+   "text": "class VIOC_MB_VICTORY {\n\t\ttitle = \"VIOC mision B: derrota del gobierno si la insurgencia mantiene la capital y el aeropuerto; gana el gobierno si la insurgencia queda sin pueblos\";\n\t\tvalues[] = {0,1};\n\t\ttexts[] = {\"No (solo las victorias originales)\",\"Si\"};\n\t\tdefault = 0;"
+  },
+  {
+   "file": "RSC/Parameters.hpp",
+   "action": "replace",
+   "anchor": "class VIOC_MB_DEFENSE {\n\t\ttitle = \"VIOC mision B: capital y aerodromos del gobierno defendidos desde el inicio (guarnicion presente y estaticas tripuladas sin la mejora de pueblos, vehiculos armados con dotacion)\";\n\t\tvalues[] = {0,1};\n\t\ttexts[] = {\"No (como antes)\",\"Si\"};\n\t\tdefault = 1;",
+   "text": "class VIOC_MB_DEFENSE {\n\t\ttitle = \"VIOC mision B: capital y aerodromos del gobierno defendidos desde el inicio (guarnicion presente y estaticas tripuladas sin la mejora de pueblos, vehiculos armados con dotacion)\";\n\t\tvalues[] = {0,1};\n\t\ttexts[] = {\"No (como antes)\",\"Si\"};\n\t\tdefault = 0;"
+  },
+  {
+   "file": "RSC/Parameters.hpp",
+   "action": "replace",
+   "anchor": "class VIOC_VICTORY_CAPITAL {\n\t\ttitle = \"VIOC: Victoria tambien por mantener la capital (y los aerodromos en juego) unos minutos\";\n\t\tvalues[] = {0,1,2};\n\t\ttexts[] = {\"No (solo la victoria original)\",\"Capital y todos los aerodromos\",\"Solo la capital\"};\n\t\tdefault = 1;",
+   "text": "class VIOC_VICTORY_CAPITAL {\n\t\ttitle = \"VIOC: Victoria tambien por mantener la capital (y los aerodromos en juego) unos minutos\";\n\t\tvalues[] = {0,1,2};\n\t\ttexts[] = {\"No (solo la victoria original)\",\"Capital y todos los aerodromos\",\"Solo la capital\"};\n\t\tdefault = 0;"
+  },
+  {
+   "file": "RSC/Parameters.hpp",
+   "action": "replace",
+   "anchor": "class VIOC_CAPITAL_DEFENSE {\n\t\ttitle = \"VIOC: Capital reforzada (guarnicion x3, mas estaticas AA/AT/ametralladora y morteros si la faccion los tiene)\";\n\t\tvalues[] = {0,1};\n\t\ttexts[] = {\"No\",\"Si\"};\n\t\tdefault = 1;",
+   "text": "class VIOC_CAPITAL_DEFENSE {\n\t\ttitle = \"VIOC: Capital reforzada (guarnicion x3, mas estaticas AA/AT/ametralladora y morteros si la faccion los tiene)\";\n\t\tvalues[] = {0,1};\n\t\ttexts[] = {\"No\",\"Si\"};\n\t\tdefault = 0;"
+  },
+  {
+   "file": "RSC/Parameters.hpp",
+   "action": "replace",
+   "anchor": "class VIOC_CAPITAL_CHECKPOINTS {\n\t\ttitle = \"VIOC: Controles de carretera en las entradas de la capital (del duenio; los cambia al capturarla)\";\n\t\tvalues[] = {0,4,6};\n\t\ttexts[] = {\"No\",\"4\",\"6\"};\n\t\tdefault = 4;",
+   "text": "class VIOC_CAPITAL_CHECKPOINTS {\n\t\ttitle = \"VIOC: Controles de carretera en las entradas de la capital (del duenio; los cambia al capturarla)\";\n\t\tvalues[] = {0,4,6};\n\t\ttexts[] = {\"No\",\"4\",\"6\"};\n\t\tdefault = 0;"
+  },
+  {
+   "file": "RSC/Parameters.hpp",
+   "action": "replace",
+   "anchor": "class VIOC_CAPITAL_REINF {\n\t\ttitle = \"VIOC: Capital: refuerzos periodicos de su duenio (Oeste, Este o la guerrilla) si le quedan pocos defensores; llegan en camion o a pie y ocupan edificios, controles y estaticas\";\n\t\tvalues[] = {0,5,10,15};\n\t\ttexts[] = {\"No\",\"Cada 5 min\",\"Cada 10 min\",\"Cada 15 min\"};\n\t\tdefault = 10;",
+   "text": "class VIOC_CAPITAL_REINF {\n\t\ttitle = \"VIOC: Capital: refuerzos periodicos de su duenio (Oeste, Este o la guerrilla) si le quedan pocos defensores; llegan en camion o a pie y ocupan edificios, controles y estaticas\";\n\t\tvalues[] = {0,5,10,15};\n\t\ttexts[] = {\"No\",\"Cada 5 min\",\"Cada 10 min\",\"Cada 15 min\"};\n\t\tdefault = 0;"
+  },
+  {
+   "file": "RSC/Parameters.hpp",
+   "action": "replace",
+   "anchor": "class VIOC_TOWNS_CURATED {\n\t\ttitle = \"VIOC: Pueblos: lista curada (menos pueblos, los importantes; solo mapas con lista, hoy Tanoa; reemplaza TOWNS: Amount)\";\n\t\tvalues[] = {0,1,2};\n\t\ttexts[] = {\"No (usa TOWNS: Amount)\",\"Lista A: todas las islas\",\"Lista B: solo islas unidas por tierra o puente\"};\n\t\tdefault = 2;",
+   "text": "class VIOC_TOWNS_CURATED {\n\t\ttitle = \"VIOC: Pueblos: lista curada (menos pueblos, los importantes; solo mapas con lista, hoy Tanoa; reemplaza TOWNS: Amount)\";\n\t\tvalues[] = {0,1,2};\n\t\ttexts[] = {\"No (usa TOWNS: Amount)\",\"Lista A: todas las islas\",\"Lista B: solo islas unidas por tierra o puente\"};\n\t\tdefault = 0;"
+  },
+  {
+   "file": "RSC/Parameters.hpp",
+   "action": "replace",
+   "anchor": "class VIOC_MERC_RAID {\n\t\ttitle = \"VIOC: Mercenarios: ataque inicial contra la capital (una vez, entre los 10 y 45 min, pagado por el bando al que sirven si la capital no es suya; con el presupuesto de IA)\";\n\t\tvalues[] = {0,1};\n\t\ttexts[] = {\"No\",\"Si\"};\n\t\tdefault = 1;",
+   "text": "class VIOC_MERC_RAID {\n\t\ttitle = \"VIOC: Mercenarios: ataque inicial contra la capital (una vez, entre los 10 y 45 min, pagado por el bando al que sirven si la capital no es suya; con el presupuesto de IA)\";\n\t\tvalues[] = {0,1};\n\t\ttexts[] = {\"No\",\"Si\"};\n\t\tdefault = 0;"
+  },
+  {
+   "file": "RSC/Parameters.hpp",
+   "action": "replace",
+   "anchor": "class VIOC_MERC_LAST {\n\t\ttitle = \"VIOC: Mercenarios: defienden los ultimos 2 pueblos del bando al que sirven\";\n\t\tvalues[] = {0,1};\n\t\ttexts[] = {\"No\",\"Si\"};\n\t\tdefault = 1;",
+   "text": "class VIOC_MERC_LAST {\n\t\ttitle = \"VIOC: Mercenarios: defienden los ultimos 2 pueblos del bando al que sirven\";\n\t\tvalues[] = {0,1};\n\t\ttexts[] = {\"No\",\"Si\"};\n\t\tdefault = 0;"
+  },
+  {
+   "file": "RSC/Parameters.hpp",
+   "action": "replace",
+   "anchor": "class VIOC_ENEMY_CAMPS {\n\t\ttitle = \"VIOC: Campamentos avanzados de la IA enemiga (camion y tiendas que sacan infanteria hasta que un soldado tuyo llegue a 30 m)\";\n\t\tvalues[] = {0,1,2,3};\n\t\ttexts[] = {\"No\",\"1 por bando\",\"2 por bando\",\"3 por bando\"};\n\t\tdefault = 2;",
+   "text": "class VIOC_ENEMY_CAMPS {\n\t\ttitle = \"VIOC: Campamentos avanzados de la IA enemiga (camion y tiendas que sacan infanteria hasta que un soldado tuyo llegue a 30 m)\";\n\t\tvalues[] = {0,1,2,3};\n\t\ttexts[] = {\"No\",\"1 por bando\",\"2 por bando\",\"3 por bando\"};\n\t\tdefault = 0;"
+  },
+  {
+   "file": "RSC/Parameters.hpp",
+   "action": "replace",
+   "anchor": "class VIOC_TRACKERS {\n\t\ttitle = \"VIOC: Rastreadores enemigos (siguen tu rastro si andas por su territorio)\";\n\t\tvalues[] = {0,1,2};\n\t\ttexts[] = {\"No\",\"1 equipo detras de cada jugador\",\"2 equipos detras de cada jugador\"};\n\t\tdefault = 1;",
+   "text": "class VIOC_TRACKERS {\n\t\ttitle = \"VIOC: Rastreadores enemigos (siguen tu rastro si andas por su territorio)\";\n\t\tvalues[] = {0,1,2};\n\t\ttexts[] = {\"No\",\"1 equipo detras de cada jugador\",\"2 equipos detras de cada jugador\"};\n\t\tdefault = 0;"
+  },
+  {
+   "file": "RSC/Parameters.hpp",
+   "action": "replace",
+   "anchor": "class VIOC_AI_AIR_SUPPORT {\n\t\ttitle = \"VIOC: Apoyo aereo de la IA (el bando sin jugadores pide avion de ataque, Ghostrider y helicopteros con los mismos precios, esperas y limites que tu)\";\n\t\tvalues[] = {0,1};\n\t\ttexts[] = {\"No\",\"Si\"};\n\t\tdefault = 1;",
+   "text": "class VIOC_AI_AIR_SUPPORT {\n\t\ttitle = \"VIOC: Apoyo aereo de la IA (el bando sin jugadores pide avion de ataque, Ghostrider y helicopteros con los mismos precios, esperas y limites que tu)\";\n\t\tvalues[] = {0,1};\n\t\ttexts[] = {\"No\",\"Si\"};\n\t\tdefault = 0;"
+  },
+  {
+   "file": "RSC/Parameters.hpp",
+   "action": "replace",
+   "anchor": "class VIOC_SPECOPS_MAX_PLAYER {\n\t\ttitle = \"VIOC: Operaciones especiales pedidas por ti: maximo en curso a la vez (aparte del maximo de la IA)\";\n\t\tvalues[] = {1,2,3,5,8,10};\n\t\ttexts[] = {\"1\",\"2\",\"3\",\"5\",\"8\",\"10\"};\n\t\tdefault = 8;",
+   "text": "class VIOC_SPECOPS_MAX_PLAYER {\n\t\ttitle = \"VIOC: Operaciones especiales pedidas por ti: maximo en curso a la vez (aparte del maximo de la IA)\";\n\t\tvalues[] = {1,2,3,5,8,10};\n\t\ttexts[] = {\"1\",\"2\",\"3\",\"5\",\"8\",\"10\"};\n\t\tdefault = 5;"
+  },
+  {
+   "file": "RSC/Parameters.hpp",
+   "action": "replace",
+   "anchor": "class VIOC_AF_PARKED {\n\t\ttitle = \"VIOC: Aerodromos enemigos: aviones y helicopteros estacionados (vacios y cerrados)\";\n\t\tvalues[] = {0,1,2};\n\t\ttexts[] = {\"No\",\"Si\",\"Si, y un helicoptero despega si atacan el aerodromo\"};\n\t\tdefault = 2;",
+   "text": "class VIOC_AF_PARKED {\n\t\ttitle = \"VIOC: Aerodromos enemigos: aviones y helicopteros estacionados (vacios y cerrados)\";\n\t\tvalues[] = {0,1,2};\n\t\ttexts[] = {\"No\",\"Si\",\"Si, y un helicoptero despega si atacan el aerodromo\"};\n\t\tdefault = 0;"
+  },
+  {
+   "file": "RSC/Parameters.hpp",
+   "action": "replace",
+   "anchor": "class VIOC_FB_REQUIRE_BASE {\n\t\ttitle = \"VIOC: Bases avanzadas: exigir esa misma fabrica viva en la base principal\";\n\t\tvalues[] = {0,1};\n\t\ttexts[] = {\"No\",\"Si\"};\n\t\tdefault = 1;",
+   "text": "class VIOC_FB_REQUIRE_BASE {\n\t\ttitle = \"VIOC: Bases avanzadas: exigir esa misma fabrica viva en la base principal\";\n\t\tvalues[] = {0,1};\n\t\ttexts[] = {\"No\",\"Si\"};\n\t\tdefault = 0;"
+  },
+  {
+   "file": "RSC/Parameters.hpp",
+   "action": "replace",
+   "anchor": "class VIOC_FB_RESPAWN {\n\t\ttitle = \"VIOC: Bases avanzadas: reaparecer en las mas cercanas sin enemigos\";\n\t\tvalues[] = {0,1};\n\t\ttexts[] = {\"No\",\"Si\"};\n\t\tdefault = 1;",
+   "text": "class VIOC_FB_RESPAWN {\n\t\ttitle = \"VIOC: Bases avanzadas: reaparecer en las mas cercanas sin enemigos\";\n\t\tvalues[] = {0,1};\n\t\ttexts[] = {\"No\",\"Si\"};\n\t\tdefault = 0;"
+  },
+  {
+   "file": "RSC/Parameters.hpp",
+   "action": "replace",
+   "anchor": "class VIOC_PERF_MAX_AI {\n\t\ttitle = \"VIOC rendimiento: Tope de soldados IA en el mapa (si se pasa: guarniciones nuevas mas chicas, minimo 40 %, y los equipos IA esperan para comprar)\";\n\t\tvalues[] = {0,300,400,500,600,800};\n\t\ttexts[] = {\"Sin tope\",\"300\",\"400\",\"500\",\"600\",\"800\"};\n\t\tdefault = 500;",
+   "text": "class VIOC_PERF_MAX_AI {\n\t\ttitle = \"VIOC rendimiento: Tope de soldados IA en el mapa (si se pasa: guarniciones nuevas mas chicas, minimo 40 %, y los equipos IA esperan para comprar)\";\n\t\tvalues[] = {0,300,400,500,600,800};\n\t\ttexts[] = {\"Sin tope\",\"300\",\"400\",\"500\",\"600\",\"800\"};\n\t\tdefault = 300;"
+  },
+  {
+   "file": "RSC/Parameters.hpp",
+   "action": "replace",
+   "anchor": "class VIOC_FRONTLINE_MARKERS {\n\t\ttitle = \"VIOC: Frente: marcar en el mapa\";\n\t\tvalues[] = {0,1};\n\t\ttexts[] = {\"No\",\"Si\"};\n\t\tdefault = 1;",
+   "text": "class VIOC_FRONTLINE_MARKERS {\n\t\ttitle = \"VIOC: Frente: marcar en el mapa\";\n\t\tvalues[] = {0,1};\n\t\ttexts[] = {\"No\",\"Si\"};\n\t\tdefault = 0;"
+  },
+  {
+   "file": "RSC/Parameters.hpp",
+   "action": "replace",
+   "anchor": "class VIOC_IRREG_IEDS {\n\t\ttitle = \"VIOC: Guerra irregular: IED en las carreteras del gobierno (maximo activos a la vez; desde los 10 min)\";\n\t\tvalues[] = {0,3,6,10};\n\t\ttexts[] = {\"No\",\"3\",\"6\",\"10\"};\n\t\tdefault = 6;",
+   "text": "class VIOC_IRREG_IEDS {\n\t\ttitle = \"VIOC: Guerra irregular: IED en las carreteras del gobierno (maximo activos a la vez; desde los 10 min)\";\n\t\tvalues[] = {0,3,6,10};\n\t\ttexts[] = {\"No\",\"3\",\"6\",\"10\"};\n\t\tdefault = 0;"
+  },
+  {
+   "file": "RSC/Parameters.hpp",
+   "action": "replace",
+   "anchor": "class VIOC_IRREG_SLEEPERS {\n\t\ttitle = \"VIOC: Guerra irregular: durmientes y halcones entre los civiles (insurgentes vestidos de civil con la pistola escondida; solo con civiles de civ_people)\";\n\t\tvalues[] = {0,1,2,3};\n\t\ttexts[] = {\"No\",\"Pocos\",\"Normal\",\"Muchos\"};\n\t\tdefault = 2;",
+   "text": "class VIOC_IRREG_SLEEPERS {\n\t\ttitle = \"VIOC: Guerra irregular: durmientes y halcones entre los civiles (insurgentes vestidos de civil con la pistola escondida; solo con civiles de civ_people)\";\n\t\tvalues[] = {0,1,2,3};\n\t\ttexts[] = {\"No\",\"Pocos\",\"Normal\",\"Muchos\"};\n\t\tdefault = 0;"
+  },
+  {
+   "file": "RSC/Parameters.hpp",
+   "action": "replace",
+   "anchor": "class VIOC_IRREG_VBIED {\n\t\ttitle = \"VIOC: Guerra irregular: coche bomba contra controles, defensas, bases avanzadas y grupos quietos (desde los 20 min)\";\n\t\tvalues[] = {0,1,2};\n\t\ttexts[] = {\"No\",\"Raro (30 min o mas entre uno y otro)\",\"Frecuente (15 min o mas)\"};\n\t\tdefault = 1;",
+   "text": "class VIOC_IRREG_VBIED {\n\t\ttitle = \"VIOC: Guerra irregular: coche bomba contra controles, defensas, bases avanzadas y grupos quietos (desde los 20 min)\";\n\t\tvalues[] = {0,1,2};\n\t\ttexts[] = {\"No\",\"Raro (30 min o mas entre uno y otro)\",\"Frecuente (15 min o mas)\"};\n\t\tdefault = 0;"
+  },
+  {
+   "file": "RSC/Parameters.hpp",
+   "action": "replace",
+   "anchor": "class VIOC_IRREG_AMBUSH {\n\t\ttitle = \"VIOC: Guerra irregular: emboscadas (la mitad de los IED con una escuadra de 4-8 escondida junto al camino)\";\n\t\tvalues[] = {0,1};\n\t\ttexts[] = {\"No\",\"Si\"};\n\t\tdefault = 1;",
+   "text": "class VIOC_IRREG_AMBUSH {\n\t\ttitle = \"VIOC: Guerra irregular: emboscadas (la mitad de los IED con una escuadra de 4-8 escondida junto al camino)\";\n\t\tvalues[] = {0,1};\n\t\ttexts[] = {\"No\",\"Si\"};\n\t\tdefault = 0;"
+  }
+ ]
+}

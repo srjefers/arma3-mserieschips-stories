@@ -277,7 +277,7 @@ Los vehículos de pueblos y grupos salen solo con conductor y artilleros: nadie 
 | VIOC: Ordenes de fuego: duracion del fuego directo / artilleria | 20 s / sin demora | El fuego directo dura de 10 a 45 s. La artillería puede ir sin demora o con la demora de "ARTILLERY: Delay". Respeta "ARTILLERY: Setup". |
 | VIOC: Apoyo aereo a pedido (A-10 y Ghostrider) | Si | Acción "PEDIR: Apoyo aereo (A-10 / Ghostrider)". **A-10:** marcas el blanco y eliges cañón, cohetes, bombas guiadas o mixto. Llega, hace una pasada en picado y se va. Si juegas en el Este, es un Su-25 sin bombas guiadas. **Ghostrider:** un C-130J da vueltas a 2.5 km de altura y durante 5 min dispara 105 mm y ráfagas de 30 mm sobre los enemigos del punto. Con "GHOSTRIDER: nuevo blanco" lo mueves. El Este no tiene Ghostrider. Ninguno dispara con tropas propias a menos de 75 m (100 m las bombas). Si el ataque no sale, se devuelve el dinero; si lo derriban, no. |
 | VIOC: A-10: precio / espera | 6000 / 10 min | Por bando. |
-| VIOC: Apoyo aéreo: helicópteros de ataque | Sí | Botón **HELICÓPTEROS** en el mismo panel (2026-11-05). Llegan 3 helicópteros de ataque de tu bando: AH-64D Apache (Colombia también usa el de EE. UU.); en el Este, Mi-28N, Ka-52 o Mi-24. Durante 5 min atacan a los enemigos a menos de 300 m del punto (círculo naranja), primero la infantería, y se van. Se les puede derribar. No se pueden pedir con tropas propias a menos de 40 m del punto, y la IA elige sus blancos, así que cuidado si estás cerca. Si no llega ninguno, se devuelve el dinero. |
+| VIOC: Apoyo aéreo: helicópteros de ataque | Sí | Botón **HELICÓPTEROS** en el mismo panel (2026-11-05). Llegan 3 helicópteros de ataque de tu bando: AH-64D Apache (Colombia también usa el de EE. UU.); en el Este, Mi-28N, Ka-52 o Mi-24. Durante 5 min atacan a los enemigos a menos de 300 m del punto (círculo naranja), primero la infantería, y se van. Se les puede derribar. No se pueden pedir con tropas propias a menos de 40 m del punto, y la IA elige sus blancos, así que cuidado si estás cerca. Desde el 2026-12-30 un vigilante mira que cada uno avance: si alguno se queda parado, se le repite la orden (y, a la tercera, se le cambia la tripulación); si no hay manera, se retira en alrededor de un minuto y se te devuelve su parte (todo, si no llega ninguno a tiempo o se quedan parados los tres). Los derribados no se devuelven. Si ninguno llegó y alguno se quedó parado, puedes volver a pedirlos sin esperar. Si durante el ataque derriban a todos los demás, la espera es la larga. El vigilante está sin probar en el juego. |
 | VIOC: Helicópteros: precio / minutos / espera / espera si caen los 3 | 9000 / 5 min / 12 min / 30 min | Por bando. La espera larga solo cuenta si derriban a los tres. |
 | VIOC: Apoyo aéreo de la IA | Sí | La IA de un bando sin jugadores (Rusia contra ti) pide lo mismo que tú: avión de ataque (Su-25), helicópteros (Mi-28N, Ka-52 o Mi-24) y, si fuera EE. UU., Ghostrider y Apache (2026-11-05). Lo hace cuando un grupo tuyo de 5 o más hombres, o con un blindado, está cerca de un pueblo suyo o de sus tropas. Contra blindados manda el avión y contra mucha infantería los helicópteros. Las reglas son las mismas que las tuyas: el mismo precio, que paga su comandante sin bajar de su reserva, la misma espera, uno de cada tipo a la vez y no dispara con sus tropas a menos de 75 m. Si los derribas, le toca la espera larga. Empieza a los 10 min y deja al menos 4 min entre dos pedidos. En la misión B, la narcoinsurgencia no tiene aviación. |
 | VIOC: Ghostrider: precio / fuego / espera / espera si lo derriban | 12000 / 5 min / 15 min / 30 min | Si lo derriban, el siguiente tarda 30 min (se puede cambiar). |
@@ -343,6 +343,102 @@ Los vehículos de pueblos y grupos salen solo con conductor y artilleros: nadie 
 | VIOC: Mision B: minutos para la insurgencia acorralada | 8 | Con 0 pueblos, la insurgencia tiene este tiempo para tomar uno. Si no lo logra, ganas. |
 | VIOC: Apoyo de EE.UU. para Colombia | Si | Desde el nivel medio: vehículos, aeronaves y armas de EE.UU. en la fábrica y la tienda, 4 especialistas (Javelin, Stinger, M107, M240) y sus fuerzas especiales en las operaciones especiales. |
 | VIOC: Estilo narco en mapas tropicales | Si | La insurgencia (ChDKZ) se viste y se arma como narco tropical: Hilux artilladas, blindado viejo capturado, Mi-8, UH-1H y An-2, lanchas. Sus operaciones especiales son "Sicarios" y "Selva". |
+
+### Solo en la misión de Invasión: "CW: Invasion - Colombia contra la narcoinsurgencia" (Tanoa, 2026-12-28)
+
+**Instalada el 2026-12-29. Solo hay una partida de prueba, de 22 minutos**: apertura, preparación y las dos primeras oleadas; el juego se cerró con un fallo, todavía sin explicar, antes de la primera captura. Con 150 a 160 IA dio de 35 a 40 fotogramas por segundo de media. **El 2026-12-30 se instaló la guardia del cabecilla** (7 guerrilleros, 12 mercenarios de ION y 2 vehículos con ametralladora), que nadie ha visto todavía en el juego. La represalia contra tu cuartel, instalada ese mismo día, **está apagada**: la invasión empieza al morir el cabecilla. En su lugar hay **camionetas con ametralladora en la carretera** que va a la primera base: dos paradas en la orilla, que salen detrás de ti si pasas de largo conduciendo, y alguna más que puede salir por detrás, hasta que tomas esa base o pasan 30 minutos. Es igual en los tres niveles de guerrilla; con la guerrilla en "No" no las hay. Tampoco las ha visto nadie en el juego. **Ese mismo día se instalaron las huellas de la guerrilla en los pueblos** (coches quemados, un coche de policía quemado y civiles muertos; parámetro «INVASION: huellas de la guerrilla en los pueblos»), que tampoco ha visto nadie. **Y la defensa mixta de los puntos** (en cada base enemiga hay insurgentes, guerrilleros y mercenarios de ION, aliados entre ellos; parámetro «INVASION: quien defiende los puntos»), también sin ver en el juego. Cómo se juega, qué trae y qué le falta está en `docs/MODO_INVASION_TANOA.md`.
+
+- Se arranca con su propia línea: `-noLauncher -nosplash -par=C:\m\p_invasion_col.txt -maxMem=16383 -maxVRAM=8191`.
+- Esa lista de mods es **solo para esta misión**: es la única que lleva ACE. No la uses para las demás. Las partidas guardadas de la misión de Colombia no se abren con ella: para seguirlas, arranca con la línea de siempre.
+- Para jugar Invasión sin ACE ni los mods nuevos, cambia el archivo por `C:\m\p_tropical_col.txt`. La tienda sale entonces con lo de antes.
+- **No se guarda la partida.** Si la dejas a medias, apunta la línea y empieza la siguiente ahí ("linea inicial").
+- **No dejes el juego mucho rato en segundo plano.** Con otra ventana delante baja a unos 19 fotogramas por segundo, y el modo, que frena por debajo de 20, deja de mandar escuadras hasta que vuelves (visto en la primera partida, 2026-12-29).
+- Dinero inicial: $40000 por jugador o equipo, $60000 para el comandante y S25000 de suministros, como en la misión de Colombia.
+- Los parámetros del modo están juntos en la sala, bajo el título "Invasion". Los de "Guerra irregular" sobre bombas, durmientes, coche bomba y emboscadas **no hacen nada aquí**: manda "INVASION: guerrilla". El de castigo por matar civiles sí cuenta: en "No" quita el castigo de dinero y también el de la guerrilla.
+
+| Parámetro (como sale en el lobby) | Valores | Por defecto | Para qué sirve y cuándo cambiarlo |
+|---|---|---|---|
+| INVASION: modo | Apagado (Warfare normal) / Encendido | Encendido | Enciende o apaga el modo entero. |
+| INVASION: cadena de bases | Campana 1, acaba en la capital (6 lineas, 9 bases) / Corta, frentes del oeste (4 lineas, 6 bases) / Campana 2, del sur al centro (6 lineas, 9 bases) | Campana 1 | Qué bases se juegan y en qué orden. La corta es la opción para una tarde. |
+| INVASION: linea inicial (las anteriores ya son tuyas) | Linea 1 (campania entera) a Linea 6 | Linea 1 | Empieza la campaña más adelante. Con la 2 o más no hay operación del cabecilla, y el enemigo sale con puntos solo por las líneas que le quedan. |
+| INVASION: bases opcionales (muelle, fabrica, Lobaka...) | No (partida mas corta) / Si | Si | En "No" se quita la segunda base de algunas líneas: la campaña 1 baja de 9 bases a 6. |
+| INVASION: director de la IA | No (escuadras de BECTI y guarnicion provisional) / Si | Si | En "Si", el modo crea las escuadras de los dos ejércitos y las manda en oleadas. "No" solo sirve para comparar. |
+| INVASION: radio de la zona activa | 800, 1000, 1200 o 1500 m | 1200 m | Fuera de ese círculo, alrededor de las bases en disputa, no aparece nadie. Con menos de 1200 m, algunos puntos de salida y de la guerrilla quedan fuera. El círculo de tu cuartel no baja de 1000 m, para que quepa la operación del cabecilla. |
+| INVASION: soldados a pie del defensor, tope | 20, 30, 40 o 50 | 40 | Cuántos enemigos a pie puede haber vivos a la vez. Bájalo junto con el siguiente si el juego va a tirones: 30 y 45. |
+| INVASION: soldados a pie del invasor, tope | 30, 45, 60 o 75 | 60 | Lo mismo para tu ejército. |
+| INVASION: puntos del invasor al empezar | 300, 500, 750 o 1000 | 500 | Cada baja de tu ejército cuesta uno. Súbelo si pierdes antes de tomar la primera base. |
+| INVASION: puntos del defensor por linea | 150, 200, 300 o 400 | 300 | El enemigo empieza con esta cifra por cada línea: 1800 en la campaña 1. Bájalo para partidas más cortas. |
+| INVASION: guerrilla | No / Poca / Normal / Mucha | Normal | Cuántos guerrilleros hay y cada cuánto actúan. En "No" tampoco hay operación del cabecilla: la invasión empieza enseguida. |
+| INVASION: huellas de la guerrilla en los pueblos (destruccion y civiles muertos) | No / Pocas / Normal / Muchas | Normal | Coches y controles quemados, un coche de policía quemado, un local saqueado y civiles muertos en los pueblos que tomó la guerrilla. En "Normal", 4 a 7 muertos por pueblo; en "Pocas", 4; en "Muchas", 6 a 8. Es solo ambiente: no pelean, no cuestan puntos y no se castigan. Ponlo en "No" si no quieres ver muertos o si el juego va justo. |
+| INVASION: quien defiende los puntos | Solo la insurgencia / Insurgencia, guerrilla y mercenarios de ION / Sobre todo guerrilla y mercenarios | Insurgencia, guerrilla y mercenarios de ION | Quiénes son los soldados que defienden cada base. No cambia cuántos hay. Con "Solo la insurgencia" queda como antes del 2026-12-30. Los de ION solo salen si el parámetro de los mercenarios está encendido; llevan mejor chaleco y aguantan más. Los guerrilleros de las bases no dependen de "INVASION: guerrilla": con ella en "No" siguen saliendo, y para quitarlos hay que poner aquí "Solo la insurgencia". Al matar a cualquiera de ellos, el aviso de la recompensa dice "insurgente". |
+| INVASION: dinero por minuto | 0, 200, 400 u 800 | 400 | Paga fija para los dos bandos, además de la de los pueblos. |
+| INVASION: suministro por minuto | 0, 100, 200 o 400 | 200 | Lo mismo con el suministro, que es lo que cuesta construir en el cuartel. |
+| INVASION: no mandar mas escuadras por debajo de | Sin freno, 15, 20, 25 o 30 fps | 20 fps | Si la media de fotogramas baja de ahí, no llegan escuadras de ataque ni guerrilla nueva hasta que se recupera. |
+| INVASION: marcas de prueba en el mapa | No / Si | No | Dibuja los círculos de la zona activa y los puntos de los que salen las escuadras. Solo para probar. |
+
+**Teclas de ACE, una sola vez.** La rueda de acciones de ACE se abre con la tecla Windows, que con un teclado de Mac probablemente no llega al juego. Hay que hacerlo con el juego arrancado con la línea de Invasión, porque sin ACE cargado el apartado no sale:
+
+1. Opciones → Controles → **Configurar los addons**, y arriba, en la lista, **ACE3 Common**.
+2. "Tecla de interacción": pon **Y**. Es la rueda para lo que tienes delante.
+3. "Tecla de interacción propia": pon **Ctrl+Y**. Es la rueda para ti mismo.
+4. Borra la tecla de **abrir puerta** (Ctrl+Espacio): el juego la usa para cambiar de mando de tropa.
+5. Borra la tecla de **tocar el hombro** (Mayús+T): es la marca táctica del juego.
+
+**Sin voz (2026-12-30).** En esta misión la voz de los canales de bando, mando, grupo, vehículo y directo está apagada; el chat de texto sigue
+igual. Es para que el juego no abra el micrófono, que bajo CrossOver cerraba la partida a los pocos minutos. En el registro deja dos líneas
+`[VIOC] sin_microfono`, una de `preInit` y otra de `init`; la segunda tiene que decir un canal actual entre 1 y 5. En el canal Global el anfitrión
+conserva la voz: no hables por él (la tecla de hablar es Bloq Mayús, en OPTIONS → CONTROLS → Multiplayer → Push To Talk) y no abras el menú de
+opciones de audio durante la partida. Para volver a tener voz, por ejemplo con amigos, hay que quitar el parche `sin_microfono`.
+
+**Órdenes de consola para probar.** Se escriben en la consola del anfitrión y se lanzan con LOCAL EXEC. Las que llevan `hint` enseñan la respuesta en pantalla.
+
+| Orden | Qué hace |
+|---|---|
+| **Base del modo** | |
+| `hint (call VIOC_INV_fnc_estado)` | Resumen de la partida: líneas, puntos, bases en disputa y zona. También va al registro y al portapapeles. |
+| `hint (call VIOC_INV_fnc_vuelca)` | Escribe en el registro todo el estado interno. Para cuando algo no cuadra. |
+| `hint (call VIOC_INV_fnc_pruebaRegla)` | Dice, base a base, quién la puede atacar ahora. |
+| `hint ([40, 60] call VIOC_INV_fnc_pruebaCombate)` | Crea 40 defensores contra 60 atacantes en la base en disputa, para medir fotogramas. No cuestan puntos, pero sí cuentan para tomar la base. |
+| `hint (call VIOC_INV_fnc_pruebaLimpia)` | Borra los soldados de esa prueba. |
+| `hint ([200, 60] call VIOC_INV_fnc_ponPuntos)` | Cambia los puntos: primero los del invasor, después los del defensor. Con -1 no toca esa cifra. |
+| `hint ([] call VIOC_INV_fnc_fuerzaCaida)` | Hace caer la base que toca. Con nombre: `hint (["Regina"] call VIOC_INV_fnc_fuerzaCaida)`. |
+| `hint ([true] call VIOC_INV_fnc_adelantada)` | Abre la posición adelantada aunque haya enemigos cerca o dure la apertura. Con `false` la cierra y con `nil` vuelve a ser automática. |
+| **Director de la IA** | |
+| `hint (call VIOC_INV_fnc_dirEstado)` | Qué hace cada ejército, sus escuadras y a dónde va cada una. |
+| `hint ([west] call VIOC_INV_fnc_dirFuerza)` | La oleada de tu ejército sale ya, con las escuadras que estén esperando. Con `[east]`, la del enemigo. |
+| `VIOC_INV_DIR_CALMA_OLA = false` | El enemigo vuelve antes a por lo que ha perdido: la oleada que aún no ha llegado deja de contar como ataque y solo se quedan dos escuadras defendiendo cada base. Con `true` vuelve a lo normal. |
+| `VIOC_INV_DIR_ANILLO = 0` | Los seis soldados que guardan una base ya no aparecen a 150-450 m de ella, solo dentro o en los puntos fijos. |
+| **Quién defiende los puntos** | |
+| `hint (call VIOC_INV_fnc_mezEstado)` | Cuántas escuadras enemigas hay de cada origen, si faltan los de ION o la guerrilla, a quién le toca en cada base y cuántos guerrilleros llevan su uniforme. |
+| `hint (["ion"] call VIOC_INV_fnc_mezFuerza)` | La próxima escuadra enemiga, o unidad de base, será de ION. Vale también `"guerrilla"`, `"insurgencia"` y `"mixta"`; con `""` se quita. No crea a nadie: espera a que toque. |
+| `VIOC_INV_MEZCLA = 2` | Cambia el reparto con la partida en marcha, para las escuadras nuevas. Con `0`, solo insurgentes; con `1`, lo normal. |
+| **Guerrilla y apertura** | |
+| `hint (call VIOC_INV_fnc_guerEstado)` | Nivel, alianza, acción en marcha, bombas y puntos de la carretera que sirven ahora. |
+| `hint (["bloqueo"] call VIOC_INV_fnc_guerFuerza)` | Lanza una acción cerca de ti. Vale también `"emboscada"`, `"bomba"`, `"golpe"`, `"coche"` y `"durmiente"`. Solo cuando la apertura ha terminado. |
+| `hint (call VIOC_INV_fnc_guerMataCabecilla)` | Mata al cabecilla, como en un asalto. En el acto empieza la invasión, y salen las camionetas de la carretera. |
+| `hint (call VIOC_INV_fnc_guerRepresalia)` | Durante la apertura: mata al cabecilla y lanza la represalia contra tu cuartel, que está apagada en los ajustes. Con una base ya tomada, no. Los de a pie salen a los 2 minutos. |
+| `hint (call VIOC_INV_fnc_guerSaltaApertura)` | Da la apertura por hecha y empieza la invasión, con las camionetas de la carretera. Si la represalia está en marcha, la acaba. |
+| `hint (call VIOC_INV_fnc_carEstado)` | Cómo va la carretera: camionetas, qué hacen, persecuciones que quedan, qué se quedó fuera, y en qué metro de la ruta estás. |
+| `hint (["acecho"] call VIOC_INV_fnc_carFuerza)` | Una camioneta más al acecho. Con `"persecucion"`, una detrás de ti: hay que ir conduciendo por la carretera hacia la base, con 1 km recorrido. Lo intenta durante un minuto. La persecución pedida así no lo deja aunque te ataque otra. Si la carretera estaba cerrada, la abre otra vez. |
+| `hint (call VIOC_INV_fnc_guerPruebaAlianza)` | Comprueba en unos 3 minutos que la guerrilla y el enemigo no se disparan. Hay que estar a pie, a más de 1 km de tu cuartel y de las bases en disputa. |
+| `call VIOC_IW_fnc_markers` | Pone en tu mapa las bombas, las emboscadas y los durmientes. Quita la gracia: solo para probar. |
+| **Huellas de la guerrilla** | |
+| `hint (call VIOC_INV_fnc_escEstado)` | Qué escenas hay en cada base, en qué cuadrícula, cuántos objetos y cuerpos, y qué falta o se omitió. |
+| `hint (["Regina"] call VIOC_INV_fnc_escPrueba)` | Pone las escenas de esa base ya, aunque no le toque y aunque las veas aparecer. Tarda unos segundos por escena. |
+| `hint (["Regina", "borra"] call VIOC_INV_fnc_escPrueba)` | Las quita, y no vuelven solas. |
+
+**Primera prueba, en orden.** El registro es el archivo `.rpt` más reciente de `%LOCALAPPDATA%\Arma 3`. Casi todo lo del modo lleva `[VIOC INV]` delante. En cada paso, lo que hay que encontrar:
+
+1. **Arrancar.** `CallExtension loaded: ace` y `[VIOC invasion_ace] ACE presente (18 modulos ace_). CBA listo: true. Ajustes sin aplicar: ninguno`. Si en su lugar sale la ventana "[ACE] ERROR" y se cierra la misión, la DLL no ha cargado: arranca con `C:\m\p_tropical_col.txt`.
+2. **Entrar con todo por defecto.** `mapa: 6 lineas, 9 bases, avisos=1 (cadena campana_1)`. Ese aviso es conocido: el ingenio está lejos de Vagalala. También `pueblo Port-Boise movido 8253 m … (queda a 0 m), prestado`: si no queda a 0 m, el ingenio no funciona. No tiene que salir ningún `AVISO: no existe VIOC_…`.
+3. **Esperar un minuto.** `director: archivo visto …`, `guerrilla: archivo visto …` y `guer: alianza puesta: …`.
+4. **Mirar la tarea.** `guer: apertura: una casa en …, a 892 m del cuartel; escolta 7 de 7; ION a pie 12 de 12 en 3 grupos; soldados del defensor en su lugar 0; vehiculos 2 de 2 ["…","…"]; limite 1080 s; omitido: nada`, y la marca naranja en el mapa. Lo que falte sale detrás de `omitido:`, con su motivo.
+5. **Matar a su guardia y acercarse al cabecilla.** Son 7 guerrilleros, 12 mercenarios de ION y 2 vehículos parados con ametralladora. Se pega un tiro: `guer: apertura: el cabecilla ha muerto (captura) a los … s; escolta en pie …; ION en pie … a pie y … artilleros; …`. En el acto, `guer: la guerrilla se levanta (captura), nivel 2` y `guer: carretera: empieza: ruta a Vagalala de 3260 m …` (en esa línea, `sin nada encima, alguna orilla en … y el centro en …` tiene que dar cerca de 151 y 175; en las cadenas de Lami, 129 y 172. Mucho menos quiere decir que el juego ve más objetos que el mapa exportado, y que habrá menos sitios); después, dos líneas `guer: carretera: al acecho: … de …` y `ya estan los del acecho: 2 vehiculos …; omitido: nada`. No tiene que salir ninguna línea `guer: represalia:`. **Volver al cuartel, coger un vehículo y bajar por la carretera**: `al acecho: el de … pelea: el invasor esta a … m`, o `persecucion 1: …` si ya llevas un kilómetro. En unos segundos, aunque quede alguno vivo cerca, `posicion adelantada de Vagalala para Colombia: abierta`. En menos de 8 minutos, y cuando no quede nadie junto a los vehículos, `guer: apertura: recogido lo que quedaba a los … s`.
+6. **Esperar la primera oleada.** `dir: preparacion terminada` y `dir: sale la oleada 1 de Colombia hacia Vagalala: …`. Si solo salen líneas `No pude (dir …): sin sitio …`, apártate del punto del que salen los tuyos.
+7. **Morir y aceptar el sitio que sale elegido**, "Posicion adelantada - Vagalala". `despliegue de … en …`. ¿Apareces donde los tuyos?
+8. **Mirar las huellas de la guerrilla al llegar.** Después del paso 5, `escenas: puestas en Vagalala (linea 1): … escenas (…), … objetos, … cuerpos, … coches de policia; omitidas …`. Con `hint (call VIOC_INV_fnc_escEstado)` sale dónde está cada una. Mira que nada flote ni corte la calle, que los muertos estén en el suelo y que el coche de policía parezca quemado. Luego, **tomar Vagalala**, o `hint ([] call VIOC_INV_fnc_fuerzaCaida)`. `captura: Vagalala pasa de …`, con 250 puntos más para ti, y la línea 2 en disputa. Mira quién la defendía: en el registro, `escuadra creada: base, 6 de Insurgencia en … para Vagalala; origen mixta (insurgencia 2, ion 2, guerrilla 2)`, y después escuadras con `; origen ion` y `; origen guerrilla`. Si sale `AVISO: sin soldados de origen …`, la línea dice por qué faltan.
+9. **Medir.** `hint ([40, 60] call VIOC_INV_fnc_pruebaCombate)`, 15 minutos mirando la base desde 200 m y 15 dentro. Cada 30 s sale `fps min=… med=… ia=…`: con una media por debajo de 20, hay que bajar los topes.
+10. **Probar la alianza y el final.** `hint (call VIOC_INV_fnc_guerPruebaAlianza)` tiene que decir `Alianza: PASA`. Después, `hint ([-1, 0] call VIOC_INV_fnc_ponPuntos)`: `fin: gana Colombia; …`, el parte durante 15 s y el cierre de la misión hasta 15 s más tarde.
 
 ## Misiones CW (Warfare)
 
@@ -415,6 +511,10 @@ Se juegan con la **línea 6** (las de Tanoa, con la **10**; "CW: Selva 2026", co
   - Tanoa. El Oeste es Colombia (Ejercito Nacional, Infanteria de Marina, Fuerza Aerea y Policia) con apoyo de EE. UU. (blindados, artilleria, AH-64, A-10, drones) contra la narcoinsurgencia. Requiere CUP, RHS, el mod Colombian Armed Forces RHS y los DLC Apex y Jets.
   - Se arma desde: [VIO-BECTI-CW Tanoa V2.0.6](https://steamcommunity.com/sharedfiles/filedetails/?id=2974799271)
   - Carpeta: `mpmissions/VIOBECTICW_COL_tanoa.Tanoa`
+- **CW: Invasion - Colombia contra la narcoinsurgencia (Tanoa)**
+  - Tanoa. Colombia avanza por lineas, de base en base, desde una base militar hasta el cuartel de la narcoinsurgencia. Solo se puede atacar la linea que toca; cada baja cuesta un punto y pierde quien se queda sin ellos. Sin guardado: se puede empezar en una linea mas avanzada. Requiere CUP, RHS, el mod Colombian Armed Forces RHS y los DLC Apex y Jets.
+  - Se arma desde: [VIO-BECTI-CW Tanoa V2.0.6](https://steamcommunity.com/sharedfiles/filedetails/?id=2974799271)
+  - Carpeta: `mpmissions/VIOBECTICW_INV_COL_tanoa.Tanoa`
 
 ### Altis
 
